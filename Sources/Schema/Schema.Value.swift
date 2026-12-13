@@ -100,7 +100,7 @@ extension Schema.Value {
 
     public var boolean: Bool? {
         if let boolean = value.literal?.bool { return boolean }
-        return switch Schema.Vocabulary.term(of: value) {
+        return switch Schema.term(of: value) {
         case "True": true
         case "False": false
         default: nil
@@ -108,7 +108,7 @@ extension Schema.Value {
     }
 
     public var member: Schema.Member? {
-        Schema.Vocabulary.term(of: value).flatMap(Schema.Member.named)
+        Schema.term(of: value).flatMap(Schema.Member.named)
     }
 
     public var url: IETF.RFC.`3986`.URI? {

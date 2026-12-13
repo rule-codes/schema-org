@@ -1,9 +1,6 @@
+@frozen public enum Schema {}
+
 extension Schema {
-
-    @frozen public enum Vocabulary {}
-}
-
-extension Schema.Vocabulary {
 
     public static let version = "30.1"
 
@@ -14,7 +11,7 @@ extension Schema.Vocabulary {
     static let namespaces = ["https://schema.org/", "http://schema.org/", "schema:"]
 }
 
-extension Schema.Vocabulary {
+extension Schema {
 
     static func term(ofIRI iri: String) -> String {
         namespaces.first { iri.hasPrefix($0) }.map { String(iri.dropFirst($0.count)) } ?? iri

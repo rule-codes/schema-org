@@ -27,7 +27,7 @@ extension Schema.Class: Hashable {
 extension Schema.Class {
 
     public var iri: String {
-        Schema.Vocabulary.namespace + term
+        Schema.namespace + term
     }
 
     public func isSubclass(of ancestor: Schema.Class) -> Bool {

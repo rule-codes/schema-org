@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "schema-org-vocabulary",
+    name: "schema-org",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Schema Vocabulary", targets: ["Schema Vocabulary"])
+        .library(name: "Schema", targets: ["Schema"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c-json-ld", branch: "main"),
@@ -22,7 +22,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Schema Vocabulary",
+            name: "Schema",
             dependencies: [
                 .product(name: "W3C JSON LD", package: "w3c-json-ld"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
@@ -31,15 +31,15 @@ let package = Package(
             ]
         ),
         .executableTarget(
-            name: "Schema Vocabulary Generator",
+            name: "Schema Generator",
             dependencies: [
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259")
             ]
         ),
         .testTarget(
-            name: "Schema Vocabulary Tests",
+            name: "Schema Tests",
             dependencies: [
-                .target(name: "Schema Vocabulary")
+                .target(name: "Schema")
             ]
         ),
     ],

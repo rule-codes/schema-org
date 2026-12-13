@@ -1,8 +1,8 @@
 extension Generator {
 
-    static let sources = "Sources/Schema Vocabulary/Generated/"
+    static let sources = "Sources/Schema/Generated/"
 
-    static let allocations = "Tests/Allocations/Schema Vocabulary/"
+    static let allocations = "Tests/Allocations/Schema/"
 
     var files: [Generator.File] {
         [
@@ -12,7 +12,7 @@ extension Generator {
             Generator.File(name: Self.sources + "Schema.Node+Vocabulary.swift", text: nodeText),
             Generator.File(name: Self.sources + "Schema.Value+Vocabulary.swift", text: valueText),
             Generator.File(name: Self.sources + "Schema.Assignment+Vocabulary.swift", text: assignmentText),
-            Generator.File(name: Self.allocations + "Schema Vocabulary Generated Counted Tests.swift", text: countText),
+            Generator.File(name: Self.allocations + "Schema Generated Counted Tests.swift", text: countText),
         ]
     }
 
@@ -82,7 +82,7 @@ extension Generator {
 
     var countText: Swift.String {
         "#if (os(macOS) || os(Linux)) && !DEBUG\n"
-            + "    import Benchmark\n    import Schema_Vocabulary\n    import Testing\n\n"
+            + "    import Benchmark\n    import Schema\n    import Testing\n\n"
             + "    extension Allocations {\n"
             + "        static let assignment = Schema.Assignment(.about, [Schema.Value(Schema.Node(.thing))])\n"
             + nodeClasses.map { term in

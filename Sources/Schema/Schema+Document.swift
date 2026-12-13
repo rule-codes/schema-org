@@ -1,4 +1,4 @@
-extension Schema.Vocabulary {
+extension Schema {
 
     public static let loader = W3C.JSON_LD.Context.Loader { iri in
         let known = [
@@ -21,7 +21,7 @@ extension Schema.Vocabulary {
 
     public static func nodes(
         in document: W3C.JSON_LD.Document,
-        loader: W3C.JSON_LD.Context.Loader = Schema.Vocabulary.loader
+        loader: W3C.JSON_LD.Context.Loader = Schema.loader
     ) throws(W3C.JSON_LD.Error) -> [W3C.JSON_LD.Node] {
         var active = W3C.JSON_LD.Context.Active()
         active.vocabulary = namespace

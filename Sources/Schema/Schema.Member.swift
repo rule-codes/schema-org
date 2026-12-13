@@ -27,7 +27,7 @@ extension Schema.Member: Hashable {
 extension Schema.Member {
 
     public var iri: String {
-        Schema.Vocabulary.namespace + term
+        Schema.namespace + term
     }
 
     public static func named(_ term: String) -> Schema.Member? {

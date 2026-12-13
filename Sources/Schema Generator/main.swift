@@ -15,6 +15,6 @@
 do throws(Generator.Error) {
     try Generator.run(CommandLine.arguments)
 } catch {
-    print("Schema Vocabulary Generator: \(error)")
+    print("Schema Generator: \(error)")
     exit(1)
 }

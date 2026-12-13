@@ -1,4 +1,4 @@
-import Schema_Vocabulary
+import Schema
 import Testing
 
 enum `Schema Tests` {}
@@ -29,7 +29,7 @@ extension `Schema Tests`.Test.Unit {
 
     @Test
     func `the vocabulary is schema.org 30.1`() {
-        #expect(Schema.Vocabulary.version == "30.1")
+        #expect(Schema.version == "30.1")
     }
 
     @Test
