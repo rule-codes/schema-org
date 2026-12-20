@@ -2,11 +2,10 @@ extension Schema.Node {
 
     public var findings: [Schema.Finding] {
         var findings: [Schema.Finding] = []
+        let lineage = classes.reduce(into: Set<Schema.Class>()) { $0.formUnion($1.lineage) }
         for entry in node.properties {
             guard let property = Schema.Property.index[entry.key] else { continue }
-            if !property.domains.isEmpty, !classes.isEmpty,
-                !classes.contains(where: { type in property.domains.contains { type.isSubclass(of: $0) } })
-            {
+            if !property.domains.isEmpty, !lineage.isEmpty, lineage.isDisjoint(with: property.domains) {
                 findings.append(Schema.Finding(property: property, kind: .domain))
             }
             for value in entry.values.map(Schema.Value.init) where !property.ranges.isEmpty && !value.fits(property.ranges) {

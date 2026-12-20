@@ -3,12 +3,12 @@ extension Generator {
     init(vocabulary: Vocabulary) {
         self.vocabulary = vocabulary
         self.dataTypes = vocabulary.classes.filter { name in
-            name == "DataType" || vocabulary.dataTypes.contains { Self.isA(name, $0, parents: vocabulary.parents) }
+            name == "DataType" || !Self.lineage(of: name, parents: vocabulary.parents).isDisjoint(with: vocabulary.dataTypes)
         }
     }
 
-    static func isA(_ name: Swift.String, _ ancestor: Swift.String, parents: [Swift.String: [Swift.String]]) -> Swift.Bool {
-        name == ancestor || (parents[name] ?? []).contains { isA($0, ancestor, parents: parents) }
+    static func lineage(of name: Swift.String, parents: [Swift.String: [Swift.String]]) -> Swift.Set<Swift.String> {
+        (parents[name] ?? []).reduce(into: [name]) { $0.formUnion(lineage(of: $1, parents: parents)) }
     }
 
     var classes: [Swift.String] {

@@ -30,6 +30,10 @@ extension Schema.Class {
         Schema.namespace + term
     }
 
+    public var lineage: Set<Schema.Class> {
+        parents.reduce(into: [self]) { $0.formUnion($1.lineage) }
+    }
+
     public func isSubclass(of ancestor: Schema.Class) -> Bool {
         self == ancestor || parents.contains { $0.isSubclass(of: ancestor) }
     }
