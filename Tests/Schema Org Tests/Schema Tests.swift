@@ -1,4 +1,4 @@
-import Schema
+import Schema_Org
 import Testing
 
 enum `Schema Tests` {}

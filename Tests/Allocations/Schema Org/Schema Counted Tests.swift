@@ -1,6 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
-    import Schema
+    import Schema_Org
     import Testing
 
     extension Allocations {

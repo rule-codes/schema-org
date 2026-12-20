@@ -1,8 +1,8 @@
 extension Generator {
 
-    static let sources = "Sources/Schema/Generated/"
+    static let sources = "Sources/Schema Org/Generated/"
 
-    static let allocations = "Tests/Allocations/Schema/"
+    static let allocations = "Tests/Allocations/Schema Org/"
 
     var files: [Generator.File] {
         [
@@ -82,7 +82,7 @@ extension Generator {
 
     var countText: Swift.String {
         "#if (os(macOS) || os(Linux)) && !DEBUG\n"
-            + "    import Benchmark\n    import Schema\n    import Testing\n\n"
+            + "    import Benchmark\n    import Schema_Org\n    import Testing\n\n"
             + "    extension Allocations {\n"
             + "        static let assignment = Schema.Assignment(.about, [Schema.Value(Schema.Node(.thing))])\n"
             + nodeClasses.map { term in

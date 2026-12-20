@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Schema", targets: ["Schema"])
+        .library(name: "Schema Org", targets: ["Schema Org"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c-json-ld", branch: "main"),
@@ -22,7 +22,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Schema",
+            name: "Schema Org",
             dependencies: [
                 .product(name: "W3C JSON LD", package: "w3c-json-ld"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
@@ -37,9 +37,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Schema Tests",
+            name: "Schema Org Tests",
             dependencies: [
-                .target(name: "Schema")
+                .target(name: "Schema Org")
             ]
         ),
     ],
