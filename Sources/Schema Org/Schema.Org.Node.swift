@@ -2,9 +2,9 @@ extension Schema.Org {
 
     @frozen public struct Node: Sendable, Hashable {
 
-        public var node: W3C.JSON_LD.Node
+        public var node: W3C.JSONLD.Node
 
-        public init(node: W3C.JSON_LD.Node) {
+        public init(node: W3C.JSONLD.Node) {
             self.node = node
         }
     }
@@ -13,7 +13,7 @@ extension Schema.Org {
 extension Schema.Org.Node {
 
     public init(_ type: Schema.Org.Class, id: String? = nil, _ assignments: [Schema.Org.Assignment] = []) {
-        self.init(node: W3C.JSON_LD.Node(id: id, types: [type.term]))
+        self.init(node: W3C.JSONLD.Node(id: id, types: [type.term]))
         for assignment in assignments {
             self[assignment.property] += assignment.values
         }
@@ -38,9 +38,9 @@ extension Schema.Org.Node {
     }
 }
 
-extension Schema.Org.Node: W3C.JSON_LD.Representable {
+extension Schema.Org.Node: W3C.JSONLD.Representable {
 
-    public static var context: W3C.JSON_LD.Context {
+    public static var context: W3C.JSONLD.Context {
         Schema.Org.context
     }
 }
@@ -49,9 +49,9 @@ extension Schema.Org.Node {
 
     public static func instances(
         of type: Schema.Org.Class,
-        in document: W3C.JSON_LD.Document,
-        loader: W3C.JSON_LD.Context.Loader = Schema.Org.loader
-    ) throws(W3C.JSON_LD.Error) -> [Schema.Org.Node] {
+        in document: W3C.JSONLD.Document,
+        loader: W3C.JSONLD.Context.Loader = Schema.Org.loader
+    ) throws(W3C.JSONLD.Error) -> [Schema.Org.Node] {
         try Schema.Org.nodes(in: document, loader: loader).map(Schema.Org.Node.init(node:)).filter { $0.isInstance(of: type) }
     }
 }

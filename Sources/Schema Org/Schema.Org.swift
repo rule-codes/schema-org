@@ -7,7 +7,7 @@ extension Schema.Org {
 
     public static let version = "30.1"
 
-    public static let context = W3C.JSON_LD.Context.iri("https://schema.org")
+    public static let context = W3C.JSONLD.Context.iri("https://schema.org")
 
     public static let namespace = "https://schema.org/"
 
@@ -20,7 +20,7 @@ extension Schema.Org {
         namespaces.first { iri.hasPrefix($0) }.map { String(iri.dropFirst($0.count)) } ?? iri
     }
 
-    static func term(of value: W3C.JSON_LD.Value) -> String? {
+    static func term(of value: W3C.JSONLD.Value) -> String? {
         switch value {
         case .literal(let literal):
             literal.string.map(term(ofIRI:))

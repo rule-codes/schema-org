@@ -2,9 +2,9 @@ extension Schema.Org {
 
     @frozen public struct Value: Sendable, Hashable {
 
-        public var value: W3C.JSON_LD.Value
+        public var value: W3C.JSONLD.Value
 
-        public init(_ value: W3C.JSON_LD.Value) {
+        public init(_ value: W3C.JSONLD.Value) {
             self.value = value
         }
     }
@@ -25,7 +25,7 @@ extension Schema.Org.Value {
     }
 
     public init(_ boolean: Bool) {
-        self.init(.literal(W3C.JSON_LD.Literal(.bool(boolean))))
+        self.init(.literal(W3C.JSONLD.Literal(.bool(boolean))))
     }
 
     public init(_ number: Double) {

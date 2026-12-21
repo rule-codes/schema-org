@@ -13,11 +13,11 @@ extension `Schema Tests` {
 extension `Schema Tests` {
 
     static func text(_ node: Schema.Org.Node) -> String {
-        String(decoding: W3C.JSON_LD.Document(node).bytes, as: UTF8.self)
+        String(decoding: W3C.JSONLD.Document(node).bytes, as: UTF8.self)
     }
 
-    static func document(_ text: String) throws(W3C.JSON_LD.Error) -> W3C.JSON_LD.Document {
-        try W3C.JSON_LD.Document(parsing: Array(text.utf8))
+    static func document(_ text: String) throws(W3C.JSONLD.Error) -> W3C.JSONLD.Document {
+        try W3C.JSONLD.Document(parsing: Array(text.utf8))
     }
 
     static func uri(_ text: String) throws(IETF.RFC.`3986`.Error) -> IETF.RFC.`3986`.URI {

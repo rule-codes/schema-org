@@ -1,6 +1,6 @@
 extension Schema.Org {
 
-    public static let loader = W3C.JSON_LD.Context.Loader { iri in
+    public static let loader = W3C.JSONLD.Context.Loader { iri in
         let known = [
             "https://schema.org", "https://schema.org/", "http://schema.org", "http://schema.org/",
             "https://schema.org/docs/jsonldcontext.jsonld", "http://schema.org/docs/jsonldcontext.jsonld",
@@ -8,37 +8,37 @@ extension Schema.Org {
         ]
         guard known.contains(iri) else { return nil }
         return .definition(
-            W3C.JSON_LD.Context.Definition(
+            W3C.JSONLD.Context.Definition(
                 vocabulary: "http://schema.org/",
                 terms: [
-                    W3C.JSON_LD.Context.Term("id", id: "@id"),
-                    W3C.JSON_LD.Context.Term("type", id: "@type"),
-                    W3C.JSON_LD.Context.Term("schema", id: "http://schema.org/"),
+                    W3C.JSONLD.Context.Term("id", id: "@id"),
+                    W3C.JSONLD.Context.Term("type", id: "@type"),
+                    W3C.JSONLD.Context.Term("schema", id: "http://schema.org/"),
                 ]
             )
         )
     }
 
     public static func nodes(
-        in document: W3C.JSON_LD.Document,
-        loader: W3C.JSON_LD.Context.Loader = Schema.Org.loader
-    ) throws(W3C.JSON_LD.Error) -> [W3C.JSON_LD.Node] {
-        var active = W3C.JSON_LD.Context.Active()
+        in document: W3C.JSONLD.Document,
+        loader: W3C.JSONLD.Context.Loader = Schema.Org.loader
+    ) throws(W3C.JSONLD.Error) -> [W3C.JSONLD.Node] {
+        var active = W3C.JSONLD.Context.Active()
         active.vocabulary = namespace
         let expanded = try document.expanded(loader: loader)
         return expanded.nodes.map { normalized($0).compacted(to: active) }
     }
 
-    static func normalized(_ node: W3C.JSON_LD.Node) -> W3C.JSON_LD.Node {
+    static func normalized(_ node: W3C.JSONLD.Node) -> W3C.JSONLD.Node {
         var result = node
         result.types = node.types.map(normalized(iri:))
         result.properties = node.properties.map { property in
-            W3C.JSON_LD.Node.Property(normalized(iri: property.key), property.values.map(normalized(value:)))
+            W3C.JSONLD.Node.Property(normalized(iri: property.key), property.values.map(normalized(value:)))
         }
         return result
     }
 
-    static func normalized(value: W3C.JSON_LD.Value) -> W3C.JSON_LD.Value {
+    static func normalized(value: W3C.JSONLD.Value) -> W3C.JSONLD.Value {
         switch value {
         case .node(let node):
             return .node(normalized(node))
