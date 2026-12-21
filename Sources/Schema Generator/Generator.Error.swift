@@ -4,6 +4,8 @@ extension Generator {
 
         case usage
 
+        case path(Swift.String)
+
         case open(Swift.String)
 
         case read(Swift.String)

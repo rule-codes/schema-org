@@ -19,6 +19,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
+        .package(url: "https://github.com/rule-codes/path", branch: "main"),
     ],
     targets: [
         .target(
@@ -33,7 +34,8 @@ let package = Package(
         .executableTarget(
             name: "Schema Generator",
             dependencies: [
-                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259")
+                .product(name: "Path", package: "path"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
             ]
         ),
         .testTarget(
