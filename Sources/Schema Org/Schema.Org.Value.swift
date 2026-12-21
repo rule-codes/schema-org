@@ -1,4 +1,4 @@
-extension Schema {
+extension Schema.Org {
 
     @frozen public struct Value: Sendable, Hashable {
 
@@ -10,13 +10,13 @@ extension Schema {
     }
 }
 
-extension Schema.Value {
+extension Schema.Org.Value {
 
-    public init(_ node: Schema.Node) {
+    public init(_ node: Schema.Org.Node) {
         self.init(.node(node.node))
     }
 
-    public init(_ member: Schema.Member) {
+    public init(_ member: Schema.Org.Member) {
         self.init(.string(member.iri))
     }
 
@@ -57,12 +57,12 @@ extension Schema.Value {
         Self(.string(duration.description))
     }
 
-    public static func member(_ member: Schema.Member) -> Self {
+    public static func member(_ member: Schema.Org.Member) -> Self {
         Self(member)
     }
 }
 
-extension Schema.Value: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
+extension Schema.Org.Value: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
 
     public init(stringLiteral value: String) {
         self.init(value)
@@ -77,11 +77,11 @@ extension Schema.Value: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral,
     }
 }
 
-extension Schema.Value {
+extension Schema.Org.Value {
 
-    public var node: Schema.Node? {
+    public var node: Schema.Org.Node? {
         guard let node = value.node, !node.types.isEmpty || !node.properties.isEmpty else { return nil }
-        return Schema.Node(node: node)
+        return Schema.Org.Node(node: node)
     }
 
     public var text: String? {
@@ -100,15 +100,15 @@ extension Schema.Value {
 
     public var boolean: Bool? {
         if let boolean = value.literal?.bool { return boolean }
-        return switch Schema.term(of: value) {
+        return switch Schema.Org.term(of: value) {
         case "True": true
         case "False": false
         default: nil
         }
     }
 
-    public var member: Schema.Member? {
-        Schema.term(of: value).flatMap(Schema.Member.named)
+    public var member: Schema.Org.Member? {
+        Schema.Org.term(of: value).flatMap(Schema.Org.Member.named)
     }
 
     public var url: IETF.RFC.`3986`.URI? {

@@ -1,4 +1,4 @@
-extension Schema.Property {
+extension Schema.Org.Property {
 
     public static let about: Self = Self("about", domains: [.certification, .communicateAction, .creativeWork, .definedTerm, .definedTermSet, .event], ranges: [.thing])
 
@@ -3189,9 +3189,9 @@ extension Schema.Property {
     public static let yield: Self = Self("yield", domains: [.howTo], ranges: [.quantitativeValue, .text])
 }
 
-extension Schema.Property {
+extension Schema.Org.Property {
 
-    static let all: [Schema.Property] = [
+    static let all: [Schema.Org.Property] = [
         .about,
         .abridged,
         .abstract,

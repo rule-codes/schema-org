@@ -1,4 +1,4 @@
-extension Schema.Class {
+extension Schema.Org.Class {
 
     public static let `3DModel`: Self = Self("3DModel", parents: [.mediaObject])
 
@@ -1879,9 +1879,9 @@ extension Schema.Class {
     public static let zoo: Self = Self("Zoo", parents: [.civicStructure])
 }
 
-extension Schema.Class {
+extension Schema.Org.Class {
 
-    static let all: [Schema.Class] = [
+    static let all: [Schema.Org.Class] = [
         .`3DModel`,
         .amRadioChannel,
         .apiReference,
