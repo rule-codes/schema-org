@@ -31,7 +31,18 @@ extension Schema.Org.Class {
     }
 
     public var lineage: Set<Schema.Org.Class> {
-        parents.reduce(into: [self]) { $0.formUnion($1.lineage) }
+        var lineage = Set<Schema.Org.Class>(minimumCapacity: pathCount)
+        insertLineage(into: &lineage)
+        return lineage
+    }
+
+    private var pathCount: Int {
+        parents.reduce(1) { $0 + $1.pathCount }
+    }
+
+    func insertLineage(into lineage: inout Set<Schema.Org.Class>) {
+        lineage.insert(self)
+        for parent in parents { parent.insertLineage(into: &lineage) }
     }
 
     public func isSubclass(of ancestor: Schema.Org.Class) -> Bool {

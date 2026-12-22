@@ -2,7 +2,7 @@ extension Schema.Org.Node {
 
     public var findings: [Schema.Org.Finding] {
         var findings: [Schema.Org.Finding] = []
-        let lineage = classes.reduce(into: Set<Schema.Org.Class>()) { $0.formUnion($1.lineage) }
+        let lineage = classes.reduce(into: Set<Schema.Org.Class>()) { $1.insertLineage(into: &$0) }
         for entry in node.properties {
             guard let property = Schema.Org.Property.index[entry.key] else { continue }
             if !property.domains.isEmpty, !lineage.isEmpty, lineage.isDisjoint(with: property.domains) {

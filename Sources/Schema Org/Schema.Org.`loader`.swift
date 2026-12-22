@@ -25,8 +25,11 @@ extension Schema.Org {
     ) throws(W3C.JSONLD.Error) -> [W3C.JSONLD.Node] {
         var active = W3C.JSONLD.Context.Active()
         active.vocabulary = namespace
-        let expanded = try document.expanded(loader: loader)
-        return expanded.nodes.map { normalized($0).compacted(to: active) }
+        var nodes = try document.expanded(loader: loader).nodes
+        for index in nodes.indices {
+            nodes[index] = normalized(nodes[index]).compacted(to: active)
+        }
+        return nodes
     }
 
     static func normalized(_ node: W3C.JSONLD.Node) -> W3C.JSONLD.Node {

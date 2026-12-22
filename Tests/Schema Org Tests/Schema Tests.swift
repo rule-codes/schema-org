@@ -180,3 +180,18 @@ extension `Schema Tests`.Test.`Edge Case` {
         )
     }
 }
+
+extension `Schema Tests`.Test.Unit {
+
+    @Test
+    func `a class's lineage holds it and every ancestor once`() {
+        #expect(Schema.Org.Class.thing.lineage == [.thing])
+        let shallow = Schema.Org.Class("Ship")
+        let deep = Schema.Org.Class("Ship", parents: [.thing])
+        #expect(Schema.Org.Class("Ferry", parents: [shallow, deep]).lineage.contains(.thing))
+        #expect(
+            Schema.Org.Class.dentist.lineage
+                == [.dentist, .localBusiness, .medicalBusiness, .medicalOrganization, .organization, .place, .thing]
+        )
+    }
+}

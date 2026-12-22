@@ -52,6 +52,11 @@ extension Schema.Org.Node {
         in document: W3C.JSONLD.Document,
         loader: W3C.JSONLD.Context.Loader = Schema.Org.loader
     ) throws(W3C.JSONLD.Error) -> [Schema.Org.Node] {
-        try Schema.Org.nodes(in: document, loader: loader).map(Schema.Org.Node.init(node:)).filter { $0.isInstance(of: type) }
+        var instances: [Schema.Org.Node] = []
+        for node in try Schema.Org.nodes(in: document, loader: loader) {
+            let node = Schema.Org.Node(node: node)
+            if node.isInstance(of: type) { instances.append(node) }
+        }
+        return instances
     }
 }
