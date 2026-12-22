@@ -195,3 +195,69 @@ extension `Schema Tests`.Test.Unit {
         )
     }
 }
+
+extension `Schema Tests`.Test.Unit {
+
+    @Test
+    func `terms give their IRIs and hash by term`() {
+        #expect(Schema.Org.Class.book.iri == "https://schema.org/Book")
+        #expect(Set([Schema.Org.Property.named("offers"), .offers]).count == 1)
+        #expect(Schema.Org.Property.named("warpFactor").domains.isEmpty)
+        #expect(Set([Schema.Org.Member.inStock, Schema.Org.Member("InStock")]).count == 1)
+    }
+
+    @Test
+    func `a node's identifier is read and written`() {
+        var node = Schema.Org.Node(.thing, id: "https://rule.law/#org")
+        #expect(node.id == "https://rule.law/#org")
+        node.id = "https://rule.law/#other"
+        #expect(node.node.id == "https://rule.law/#other")
+    }
+
+    @Test
+    func `dates, times and durations write and read back`() throws {
+        let dateTime = try ISO.`8601`.DateTime("2026-11-10T12:30:00Z")
+        #expect(Schema.Org.Value.dateTime(dateTime).dateTime == dateTime)
+        let time = try ISO.`8601`.Time.Parser.parse("12:30:00")
+        #expect(Schema.Org.Value.time(time).time == time)
+        let duration = try ISO.`8601`.Duration("PT1H30M")
+        #expect(Schema.Org.Value.duration(duration).duration == duration)
+        #expect(Schema.Org.Value("soon").dateTime == nil)
+        #expect(Schema.Org.Value("soon").time == nil)
+        #expect(Schema.Org.Value("soon").duration == nil)
+    }
+}
+
+extension `Schema Tests`.Test.`Edge Case` {
+
+    @Test
+    func `an integer past Int is kept as a floating point number`() {
+        #expect(Schema.Org.Value(UInt64.max).number == Double(UInt64.max))
+    }
+
+    @Test
+    func `a reference reads as a URL, and a node without types keeps its properties`() throws {
+        #expect(Schema.Org.Value(.reference("https://rule.law/apps")).url == (try `Schema Tests`.uri("https://rule.law/apps")))
+        var bare = Schema.Org.Node(node: W3C.JSONLD.Node(id: nil, types: []))
+        bare[.name] = ["Untyped"]
+        #expect(Schema.Org.Value(bare).node?[.name].first?.text == "Untyped")
+    }
+
+    @Test
+    func `a list and a reference are judged by the range`() {
+        let person = Schema.Org.Node.person(
+            .url(Schema.Org.Value(.reference("https://rule.law/#me"))),
+            .name(Schema.Org.Value(.list([.string("Coen"), .string("C.")])))
+        )
+        #expect(person.findings.isEmpty)
+    }
+
+    @Test
+    func `a list's IRIs are normalized`() throws {
+        let document = try `Schema Tests`.document(
+            #"{"@context":"https://schema.org","@type":"ItemList","itemListElement":{"@list":["http://schema.org/InStock"]}}"#
+        )
+        let list = try #require(try Schema.Org.Node.instances(of: .itemList, in: document).first)
+        #expect(list.node["itemListElement"].count == 1)
+    }
+}
