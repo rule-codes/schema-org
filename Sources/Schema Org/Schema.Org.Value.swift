@@ -41,19 +41,19 @@ extension Schema.Org.Value {
         Self(.string(url.value))
     }
 
-    public static func date(_ date: ISO.`8601`.CalendarDate) -> Self {
+    public static func date(_ date: ISO.`8601`.`1`.CalendarDate) -> Self {
         Self(.string(date.extended))
     }
 
-    public static func dateTime(_ dateTime: ISO.`8601`.DateTime) -> Self {
+    public static func dateTime(_ dateTime: ISO.`8601`.`1`.DateTime) -> Self {
         Self(.string(dateTime.description))
     }
 
-    public static func time(_ time: ISO.`8601`.Time) -> Self {
+    public static func time(_ time: ISO.`8601`.`1`.Time) -> Self {
         Self(.string(time.description))
     }
 
-    public static func duration(_ duration: ISO.`8601`.Duration) -> Self {
+    public static func duration(_ duration: ISO.`8601`.`1`.Duration) -> Self {
         Self(.string(duration.description))
     }
 
@@ -120,32 +120,32 @@ extension Schema.Org.Value {
         }
     }
 
-    public var date: ISO.`8601`.CalendarDate? {
-        value.literal?.string.flatMap { ISO.`8601`.CalendarDate(extended: $0) }
+    public var date: ISO.`8601`.`1`.CalendarDate? {
+        value.literal?.string.flatMap { ISO.`8601`.`1`.CalendarDate(extended: $0) }
     }
 
-    public var dateTime: ISO.`8601`.DateTime? {
+    public var dateTime: ISO.`8601`.`1`.DateTime? {
         guard let text = value.literal?.string else { return nil }
-        do throws(ISO.`8601`.DateTime.Parser.Error) {
-            return try ISO.`8601`.DateTime(text)
+        do throws(ISO.`8601`.`1`.DateTime.Parser.Error) {
+            return try ISO.`8601`.`1`.DateTime(text)
         } catch {
             return nil
         }
     }
 
-    public var time: ISO.`8601`.Time? {
+    public var time: ISO.`8601`.`1`.Time? {
         guard let text = value.literal?.string else { return nil }
-        do throws(ISO.`8601`.Time.Parser.Error) {
-            return try ISO.`8601`.Time.Parser.parse(text)
+        do throws(ISO.`8601`.`1`.Time.Parser.Error) {
+            return try ISO.`8601`.`1`.Time.Parser.parse(text)
         } catch {
             return nil
         }
     }
 
-    public var duration: ISO.`8601`.Duration? {
+    public var duration: ISO.`8601`.`1`.Duration? {
         guard let text = value.literal?.string else { return nil }
-        do throws(ISO.`8601`.Duration.Parser.Error) {
-            return try ISO.`8601`.Duration(text)
+        do throws(ISO.`8601`.`1`.Duration.Parser.Error) {
+            return try ISO.`8601`.`1`.Duration(text)
         } catch {
             return nil
         }

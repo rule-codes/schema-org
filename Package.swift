@@ -18,7 +18,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/w3c-json-ld", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
     ],
     targets: [
@@ -27,7 +27,7 @@ let package = Package(
             dependencies: [
                 .product(name: "W3C JSON LD", package: "w3c-json-ld"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "ISO 8601", package: "iso-8601"),
+                .product(name: "ISO 8601-1", package: "iso-8601-1"),
             ]
         ),
         .executableTarget(

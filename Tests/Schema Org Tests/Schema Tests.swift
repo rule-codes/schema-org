@@ -71,10 +71,10 @@ extension `Schema Tests`.Test.Unit {
     func `data types write as their JSON-LD forms`() throws {
         let event = Schema.Org.Node.event(
             .name("Launch"),
-            .duration(.duration(try ISO.`8601`.Duration("PT1H30M"))),
+            .duration(.duration(try ISO.`8601`.`1`.Duration("PT1H30M"))),
             .isAccessibleForFree(Schema.Org.Value(true)),
             .maximumAttendeeCapacity(100),
-            .startDate(.date(try #require(ISO.`8601`.CalendarDate(extended: "2026-11-10"))))
+            .startDate(.date(try #require(ISO.`8601`.`1`.CalendarDate(extended: "2026-11-10"))))
         )
         #expect(
             `Schema Tests`.text(event)
@@ -216,11 +216,11 @@ extension `Schema Tests`.Test.Unit {
 
     @Test
     func `dates, times and durations write and read back`() throws {
-        let dateTime = try ISO.`8601`.DateTime("2026-11-10T12:30:00Z")
+        let dateTime = try ISO.`8601`.`1`.DateTime("2026-11-10T12:30:00Z")
         #expect(Schema.Org.Value.dateTime(dateTime).dateTime == dateTime)
-        let time = try ISO.`8601`.Time.Parser.parse("12:30:00")
+        let time = try ISO.`8601`.`1`.Time.Parser.parse("12:30:00")
         #expect(Schema.Org.Value.time(time).time == time)
-        let duration = try ISO.`8601`.Duration("PT1H30M")
+        let duration = try ISO.`8601`.`1`.Duration("PT1H30M")
         #expect(Schema.Org.Value.duration(duration).duration == duration)
         #expect(Schema.Org.Value("soon").dateTime == nil)
         #expect(Schema.Org.Value("soon").time == nil)
