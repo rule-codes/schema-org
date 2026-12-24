@@ -30,11 +30,15 @@ extension Schema.Org.Value {
 
     public init(_ number: Double) {
         let integral = number.rounded() == number ? Int(exactly: number) : nil
-        self.init(.number(integral.map { IETF.RFC.`8259`.Number($0) } ?? IETF.RFC.`8259`.Number(number)))
+        guard let value = integral.map({ IETF.RFC.`8259`.Number($0) }) ?? IETF.RFC.`8259`.Number(number) else {
+            self.init(String(number))
+            return
+        }
+        self.init(.number(value))
     }
 
     public init<Integer: Swift.BinaryInteger>(_ integer: Integer) {
-        self.init(.number(Int(exactly: integer).map { IETF.RFC.`8259`.Number($0) } ?? IETF.RFC.`8259`.Number(Double(integer))))
+        self.init(.number(IETF.RFC.`8259`.Number(integer)))
     }
 
     public static func url(_ url: IETF.RFC.`3986`.URI) -> Self {

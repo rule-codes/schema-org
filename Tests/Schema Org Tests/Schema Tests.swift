@@ -230,6 +230,11 @@ extension `Schema Tests`.Test.Unit {
 
 extension `Schema Tests`.Test.`Edge Case` {
 
+    @Test(arguments: [Double.nan, .infinity, -.infinity])
+    func `a Double that is not finite is kept as text, never as a number`(_ value: Double) {
+        #expect(Schema.Org.Value(value) == Schema.Org.Value(String(value)))
+    }
+
     @Test
     func `an integer past Int is kept as a floating point number`() {
         #expect(Schema.Org.Value(UInt64.max).number == Double(UInt64.max))
