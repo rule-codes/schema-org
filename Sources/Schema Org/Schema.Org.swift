@@ -1,6 +1,6 @@
 extension Schema {
 
-    @frozen public enum Org {}
+    public enum Org {}
 }
 
 extension Schema.Org {
