@@ -18,7 +18,8 @@ extension Generator {
     static func lower(_ name: Swift.String) -> Swift.String {
         let characters = Swift.Array(name)
         let run = characters.prefix { $0.isASCII && $0.isUppercase }.count
-        let length = characters.dropFirst(run).first.map { $0.isLowercase && run > 2 ? run - 1 : Swift.min(run, 1) } ?? run
+        guard let next = characters.dropFirst(run).first else { return name.lowercased() }
+        let length = next.isLowercase && run > 2 ? run - 1 : Swift.min(run, 1)
         return Swift.String(characters.prefix(length)).lowercased() + Swift.String(characters.dropFirst(length))
     }
 
