@@ -31,13 +31,9 @@ extension Schema.Org.Class {
     }
 
     public var lineage: Set<Schema.Org.Class> {
-        var lineage = Set<Schema.Org.Class>(minimumCapacity: pathCount)
+        var lineage = Set<Schema.Org.Class>(minimumCapacity: 8)
         insertLineage(into: &lineage)
         return lineage
-    }
-
-    private var pathCount: Int {
-        parents.reduce(1) { $0 + $1.pathCount }
     }
 
     func insertLineage(into lineage: inout Set<Schema.Org.Class>) {
@@ -53,5 +49,5 @@ extension Schema.Org.Class {
         index[term] ?? Schema.Org.Class(term)
     }
 
-    static let index: [String: Schema.Org.Class] = Dictionary(uniqueKeysWithValues: all.map { ($0.term, $0) })
+    static let index: [String: Schema.Org.Class] = all.reduce(into: [:]) { $0[$1.term] = $1 }
 }

@@ -33,5 +33,5 @@ extension Schema.Org.Property {
         index[term] ?? Schema.Org.Property(term)
     }
 
-    static let index: [String: Schema.Org.Property] = Dictionary(uniqueKeysWithValues: all.map { ($0.term, $0) })
+    static let index: [String: Schema.Org.Property] = all.reduce(into: [:]) { $0[$1.term] = $1 }
 }

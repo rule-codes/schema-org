@@ -6,12 +6,12 @@ extension Generator {
 
     var files: [Generator.File] {
         [
-            Generator.File(name: Self.sources + "Schema.Org.Class+Vocabulary.swift", text: classText),
-            Generator.File(name: Self.sources + "Schema.Org.Property+Vocabulary.swift", text: propertyText),
-            Generator.File(name: Self.sources + "Schema.Org.Member+Vocabulary.swift", text: memberText),
-            Generator.File(name: Self.sources + "Schema.Org.Node+Vocabulary.swift", text: nodeText),
-            Generator.File(name: Self.sources + "Schema.Org.Value+Vocabulary.swift", text: valueText),
-            Generator.File(name: Self.sources + "Schema.Org.Assignment+Vocabulary.swift", text: assignmentText),
+            Generator.File(name: Self.sources + "Schema.Org.Class.3DModel.swift", text: classText),
+            Generator.File(name: Self.sources + "Schema.Org.Property.about.swift", text: propertyText),
+            Generator.File(name: Self.sources + "Schema.Org.Member.abdomen.swift", text: memberText),
+            Generator.File(name: Self.sources + "Schema.Org.Node.3DModel.swift", text: nodeText),
+            Generator.File(name: Self.sources + "Schema.Org.Value.3DModel.swift", text: valueText),
+            Generator.File(name: Self.sources + "Schema.Org.Assignment.about.swift", text: assignmentText),
             Generator.File(name: Self.allocations + "Schema Generated Counted Tests.swift", text: countText),
         ]
     }

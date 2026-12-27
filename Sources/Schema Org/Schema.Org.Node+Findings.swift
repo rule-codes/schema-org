@@ -19,9 +19,7 @@ extension Schema.Org.Node {
 extension Schema.Org.Value {
 
     func fits(_ ranges: [Schema.Org.Class]) -> Bool {
-        ranges.contains { range in
-            range == .dataType || fits(range)
-        }
+        ranges.contains { fits($0) }
     }
 
     func fits(_ range: Schema.Org.Class) -> Bool {
@@ -48,6 +46,6 @@ extension Schema.Org.Value {
 extension Schema.Org.Class {
 
     var isDataType: Bool {
-        self == .dataType || [Schema.Org.Class.text, .number, .boolean, .date, .dateTime, .time, .quantity].contains { isSubclass(of: $0) }
+        [Schema.Org.Class.text, .number, .boolean, .date, .dateTime, .time, .quantity].contains { isSubclass(of: $0) }
     }
 }

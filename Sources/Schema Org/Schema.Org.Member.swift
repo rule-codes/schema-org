@@ -34,5 +34,5 @@ extension Schema.Org.Member {
         index[term]
     }
 
-    static let index: [String: Schema.Org.Member] = Dictionary(uniqueKeysWithValues: all.map { ($0.term, $0) })
+    static let index: [String: Schema.Org.Member] = all.reduce(into: [:]) { $0[$1.term] = $1 }
 }
