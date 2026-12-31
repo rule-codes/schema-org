@@ -1,6 +1,6 @@
 extension Schema.Org.Finding {
 
-    @frozen public enum Kind: Sendable, Hashable {
+    @frozen public enum Kind: Hashable {
 
         case domain
 

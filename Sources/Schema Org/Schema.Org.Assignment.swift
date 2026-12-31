@@ -1,6 +1,6 @@
 extension Schema.Org {
 
-    @frozen public struct Assignment: Sendable, Hashable {
+    @frozen public struct Assignment: Hashable {
 
         public var property: Schema.Org.Property
 
