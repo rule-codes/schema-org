@@ -27,7 +27,7 @@ extension Schema.Org {
         active.vocabulary = namespace
         var nodes = try document.expanded(loader: loader).nodes
         for index in nodes.indices {
-            nodes[index] = normalized(nodes[index]).compacted(to: active)
+            nodes[index] = try normalized(nodes[index]).compacted(to: active)
         }
         return nodes
     }
