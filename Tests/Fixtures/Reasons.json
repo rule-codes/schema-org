@@ -1,51 +1,51 @@
 [
   {
     "place": "Sources/Schema Generator/Generator.open.swift open unseen",
-    "digest": "9b192ea942d6c176-0709338c3a79d2d7",
+    "digest": "9b192ea942d6c176-4518ae2dcceec742",
     "claim": "safe",
     "reason": "Generator.open hands over the path and the mode as strings of Swift, which reach C ended by a zero, and its callers read and write give the modes rb and wb. A file that cannot be opened gives a null pointer, which the guard tests.",
-    "writer": 9762
+    "writer": 11719
   },
   {
     "place": "Sources/Schema Generator/Generator.open.swift read unseen",
-    "digest": "0874cd8763ee2cc1-ad936cdcde56cbab",
+    "digest": "0874cd8763ee2cc1-e03ff93cb174871e",
     "claim": "safe",
     "reason": "The file comes from Generator.open, which gives only a file that was opened, and this defer in read is the one place that closes it.",
-    "writer": 9762
+    "writer": 11719
   },
   {
     "place": "Sources/Schema Generator/Generator.open.swift read unseen",
-    "digest": "478c6ab7fcbd73b6-ad936cdcde56cbab",
+    "digest": "478c6ab7fcbd73b6-e03ff93cb174871e",
     "claim": "safe",
     "reason": "The address and the count are those of one buffer of 65,536 bytes that read makes, and the file comes from Generator.open and is closed only when read ends.",
-    "writer": 9762
+    "writer": 11719
   },
   {
     "place": "Sources/Schema Generator/Generator.open.swift read unseen",
-    "digest": "55a4d0cc6bf1cc55-ad936cdcde56cbab",
+    "digest": "55a4d0cc6bf1cc55-e03ff93cb174871e",
     "claim": "safe",
     "reason": "The file comes from Generator.open and is still open: the defer in read closes it only when read ends.",
-    "writer": 9762
+    "writer": 11719
   },
   {
     "place": "Sources/Schema Generator/Generator.open.swift write unseen",
-    "digest": "5b397e3b8461fe12-ad936cdcde56cbab",
+    "digest": "5b397e3b8461fe12-e03ff93cb174871e",
     "claim": "safe",
     "reason": "The address and the count are those of one array of bytes that write makes, and the file comes from Generator.open and is closed only on the next line.",
-    "writer": 9762
+    "writer": 11719
   },
   {
     "place": "Sources/Schema Generator/Generator.open.swift write unseen",
-    "digest": "20cd3a35c4bc9090-ad936cdcde56cbab",
+    "digest": "20cd3a35c4bc9090-e03ff93cb174871e",
     "claim": "safe",
     "reason": "The file comes from Generator.open, which gives only a file that was opened, and write closes it here once.",
-    "writer": 9762
+    "writer": 11719
   },
   {
     "place": "Sources/Schema Generator/main.swift unseen",
-    "digest": "3302c2caff33396f-7b9769fc09ed09b4",
+    "digest": "3302c2caff33396f-da5e6d58c0b21067",
     "claim": "safe",
     "reason": "exit takes every number as its status, and here gets the constant 1. It ends the program on purpose, after the error was printed.",
-    "writer": 9762
+    "writer": 11719
   }
 ]
