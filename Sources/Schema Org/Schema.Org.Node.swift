@@ -34,7 +34,7 @@ extension Schema.Org.Node {
 
     public subscript(property: Schema.Org.Property) -> [Schema.Org.Value] {
         get { node[property.term].map(Schema.Org.Value.init) }
-        set { node[property.term] = newValue.map(\.value) }
+        set { node[property.term] = newValue.map { $0.value } }
     }
 }
 
